@@ -1,6 +1,6 @@
 # SmartDevice Coverage Results
 
-**Tests:** `HVAC-System/SmartDeviceTest.java` · **Run on:** 28 Nov 2026
+**Tests:** `HVAC-System/SmartDeviceTest.java`
 **Tools:** JUnit 5.11.3, JaCoCo 0.8.14, Java 25
 
 ## Test Results
@@ -32,4 +32,4 @@ JaCoCo doesn't measure paths or DU pairs, so I checked those by hand. Each metho
 
 The coverage we measured matches what we planned, with no gaps, so no extra tests are needed. TC1 alone covers almost the whole class, and TC2 and TC3 add `setStatus()`. TC4–TC7 don't reach any new lines, but they check that every type of input is stored and returned correctly.
 
-One thing worth raising with the team: `SmartDevice` accepts null or empty values for the id, room name and type without any checks. The tests confirm that this is how the code behaves now, but it could cause problems in classes like `SmartHomeHub` that use these devices.
+The analysis identified that SmartDevice currently allows null or empty values for its id, room name, and type without validation. Although the tests confirm this existing behavior, the lack of validation could lead to potential issues in classes such as SmartHomeHub that depend on these device attributes.
