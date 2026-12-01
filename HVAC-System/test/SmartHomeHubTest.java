@@ -1,3 +1,5 @@
+package test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -8,10 +10,14 @@ import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import src.EnergyTariff;
+import src.SensorReading;
+import src.SmartDevice;
+import src.SmartHomeHub;
 
 /**
- * JUnit 5 tests for SmartHomeHub.
- * Test cases TC1–TC12 follow Documentation/SmartHomeHub Test Analysis.docx.
+ * JUnit 5 tests for src.SmartHomeHub.
+ * Test cases TC1–TC12 follow Documentation/src.SmartHomeHub Test Analysis.docx.
  */
 class SmartHomeHubTest {
 
@@ -93,7 +99,7 @@ class SmartHomeHubTest {
         assertEquals(0, hub.getActiveDeviceCount());
     }
 
-    // ---------- Integration with EnergyTariff and AutomationRule ----------
+    // ---------- Integration with EnergyTariff and src.AutomationRule ----------
 
     @Test
     @DisplayName("TC10: computeTotalSystemBill(250) = 32.50, same as EnergyTariff")

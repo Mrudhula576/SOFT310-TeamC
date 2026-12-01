@@ -1,9 +1,11 @@
+package src;
+
 public class HvacSystem extends SmartDevice {
     private final double currentSetPoint;
     private int fanSpeedLevel; // Valid levels: 1 to 5
 
     public HvacSystem(String deviceId, String roomName, boolean status, double currentSetPoint, int fanSpeedLevel) {
-        super(deviceId, roomName, DeviceType.HVAC, status);
+        super(deviceId, roomName, SmartDevice.DeviceType.HVAC, status);
         if (fanSpeedLevel < 1 || fanSpeedLevel > 5) {
             throw new IllegalArgumentException("Fan speed level must be between 1 and 5.");
         }

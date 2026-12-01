@@ -1,3 +1,5 @@
+package src;
+
 public class DeviceSchedule {
     private final int startHour; // Valid: 0 to 23
     private final int endHour;   // Valid: 0 to 23

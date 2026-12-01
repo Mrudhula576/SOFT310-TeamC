@@ -1,3 +1,5 @@
+package test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -5,10 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import src.SmartDevice;
 
 /**
- * JUnit 5 tests for SmartDevice.
- * Test cases TC1–TC7 follow Documentation/SmartDevice Test Analysis.docx.
+ * JUnit 5 tests for src.SmartDevice.
+ * Test cases TC1–TC7 follow Documentation/src.SmartDevice Test Analysis.docx.
  */
 class SmartDeviceTest {
 
