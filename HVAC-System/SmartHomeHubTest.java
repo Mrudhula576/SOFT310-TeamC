@@ -8,10 +8,12 @@ import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 /**
  * JUnit 5 tests for SmartHomeHub.
  * Test cases TC1–TC12 follow Documentation/SmartHomeHub Test Analysis.docx.
+ * TC13–TC18 use Mockito mocks for SmartDevice, List and SensorReading.
  */
 class SmartHomeHubTest {
 
@@ -118,5 +120,67 @@ class SmartHomeHubTest {
     void tc12_emergencyNotTriggered() {
         SmartHomeHub hub = new SmartHomeHub(devices(1, 1));
         assertFalse(hub.checkSystemEmergencyStatus(new SensorReading(25.0, 50.0, 1000.0)));
+    }
+
+    // ---------- Mockito mock tests ----------
+
+    SmartDevice deviceOn = Mockito.mock(SmartDevice.class);
+    SmartDevice deviceOff = Mockito.mock(SmartDevice.class);
+
+    @Test
+    @DisplayName("TC13: mocked devices (ON, OFF) - count = 1")
+    void tc13_mockedDevicesCount() {
+        Mockito.when(deviceOn.isStatus()).thenReturn(true);
+        Mockito.when(deviceOff.isStatus()).thenReturn(false);
+
+        SmartHomeHub hub = new SmartHomeHub(List.of(deviceOn, deviceOff));
+        assertEquals(1, hub.getActiveDeviceCount());
+    }
+
+    @Test
+    @DisplayName("TC14: verify isStatus() is called once per device")
+    void tc14_verifyInteraction() {
+        new SmartHomeHub(List.of(deviceOn, deviceOff)).getActiveDeviceCount();
+
+        Mockito.verify(deviceOn, Mockito.times(1)).isStatus();
+        Mockito.verify(deviceOff, Mockito.times(1)).isStatus();
+    }
+
+    @Test
+    @DisplayName("TC15: verify no other device methods are called")
+    void tc15_verifyNoUnexpectedInteraction() {
+        new SmartHomeHub(List.of(deviceOn)).getActiveDeviceCount();
+
+        Mockito.verify(deviceOn).isStatus();
+        Mockito.verifyNoMoreInteractions(deviceOn);
+    }
+
+    @Test
+    @DisplayName("TC16: mocked list with size 51 is rejected")
+    void tc16_mockedListOverFifty() {
+        List<SmartDevice> mockedList = Mockito.mock(List.class);
+        Mockito.when(mockedList.size()).thenReturn(51);
+
+        assertThrows(IllegalArgumentException.class, () -> new SmartHomeHub(mockedList));
+    }
+
+    @Test
+    @DisplayName("TC17: device that throws is not handled by the hub")
+    void tc17_throwException() {
+        Mockito.when(deviceOn.isStatus()).thenThrow(NullPointerException.class);
+
+        SmartHomeHub hub = new SmartHomeHub(List.of(deviceOn));
+        assertThrows(NullPointerException.class, hub::getActiveDeviceCount);
+    }
+
+    @Test
+    @DisplayName("TC18: mocked 32.5°C and 85% humidity reading triggers emergency cooling")
+    void tc18_mockedSensorReading() {
+        SensorReading reading = Mockito.mock(SensorReading.class);
+        Mockito.when(reading.getTemperatureCelsius()).thenReturn(32.5);
+        Mockito.when(reading.getHumidityPercentage()).thenReturn(85.0);
+
+        SmartHomeHub hub = new SmartHomeHub(List.of(deviceOn));
+        assertTrue(hub.checkSystemEmergencyStatus(reading));
     }
 }
