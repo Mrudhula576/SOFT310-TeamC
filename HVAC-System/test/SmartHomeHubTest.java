@@ -10,14 +10,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-<<<<<<< HEAD:HVAC-System/SmartHomeHubTest.java
 import org.mockito.Mockito;
-
-/**
- * JUnit 5 tests for SmartHomeHub.
- * Test cases TC1–TC12 follow Documentation/SmartHomeHub Test Analysis.docx.
- * TC13–TC18 use Mockito mocks for SmartDevice, List and SensorReading.
-=======
 import src.EnergyTariff;
 import src.SensorReading;
 import src.SmartDevice;
@@ -26,7 +19,7 @@ import src.SmartHomeHub;
 /**
  * JUnit 5 tests for src.SmartHomeHub.
  * Test cases TC1–TC12 follow Documentation/src.SmartHomeHub Test Analysis.docx.
->>>>>>> origin/main:HVAC-System/test/SmartHomeHubTest.java
+ * TC13–TC18 use Mockito mocks for SmartDevice, List and SensorReading.
  */
 class SmartHomeHubTest {
 
