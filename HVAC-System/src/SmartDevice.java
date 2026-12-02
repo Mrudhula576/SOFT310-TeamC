@@ -1,3 +1,5 @@
+package src;
+
 public class SmartDevice {
     public enum DeviceType { HVAC, LIGHTING, SECURITY, APPLIANCE }
 

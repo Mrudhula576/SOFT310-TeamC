@@ -1,3 +1,5 @@
+package src;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,7 +11,7 @@ public class Main {
         SmartDevice livingRoomLight = new SmartDevice("DEV-101", "Living Room", SmartDevice.DeviceType.LIGHTING, true);
         SmartDevice kitchenAppliance = new SmartDevice("DEV-102", "Kitchen", SmartDevice.DeviceType.APPLIANCE, false);
 
-        // Specialized HVAC Device (inherits from SmartDevice)
+        // Specialized HVAC Device (inherits from src.SmartDevice)
         HvacSystem masterBedroomHvac = new HvacSystem("DEV-103", "Master Bedroom", true, 22.5, 3);
 
         System.out.println("Device Initialized: " + masterBedroomHvac.getDeviceId() +

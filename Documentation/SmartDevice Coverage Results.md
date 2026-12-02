@@ -1,6 +1,6 @@
 # SmartDevice Coverage Results
 
-**Tests:** `HVAC-System/SmartDeviceTest.java`
+**Tests:** `../HVAC-System/src/SmartDeviceTest.java`
 **Tools:** JUnit 5.11.3, JaCoCo 0.8.14, Java 25
 
 ## Test Results
