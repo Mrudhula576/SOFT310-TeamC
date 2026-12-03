@@ -30,9 +30,9 @@ import src.SmartHomeHub;
  * Main has no logic of its own: it wires SmartDevice, HvacSystem, SmartHomeHub,
  * EnergyTariff, DeviceSchedule, SensorReading and AutomationRule together and
  * prints the results. These tests therefore check
- *   (a) the whole demo end to end, by running main() and checking its output (IT1-IT2), and
+ *   (a) the whole demo end to end, by running main() and checking its output (IT1-IT3, IT13), and
  *   (b) each interface Main relies on, using the same objects and values Main uses,
- *       plus the neighbouring values around each decision (IT3-IT12).
+ *       plus the neighbouring values around each decision (IT4-IT12).
  * Unit-level behaviour of each class is covered by that class's own test file and
  * is not repeated here.
  */
@@ -208,32 +208,57 @@ class MainIntegrationTest {
 
     // ---------- DeviceSchedule (as used by Main) ----------
 
+    // Only Main's own values; the schedule's boundary hours are covered by TestDeviceSchedule.
     @Test
-    @DisplayName("IT11: Main's overnight schedule 22 -> 6 at the hours around both ends")
+    @DisplayName("IT11: Main's overnight schedule 22 -> 6 includes hour 23 and targets 19")
     void it11_overnightSchedule() {
         DeviceSchedule night = new DeviceSchedule(22, 6, 19);
         assertAll(
-                () -> assertTrue(night.isWithinSchedule(23)),   // Main's value
-                () -> assertTrue(night.isWithinSchedule(22)),
-                () -> assertFalse(night.isWithinSchedule(21)),
-                () -> assertTrue(night.isWithinSchedule(0)),
-                () -> assertTrue(night.isWithinSchedule(6)),
-                () -> assertFalse(night.isWithinSchedule(7)),
-                () -> assertFalse(night.isWithinSchedule(12)),
+                () -> assertTrue(night.isWithinSchedule(23)),
                 () -> assertEquals(19, night.getTargetTemperature()));
     }
 
     // ---------- HvacSystem fan control (as used by Main) ----------
 
+    // Only Main's own values; fan clamping at 1 and 5 is covered by HvacSystemTest.
     @Test
-    @DisplayName("IT12: further boosts after Main's +2 stay clamped at 5; large cuts clamp at 1")
-    void it12_fanClamping() {
+    @DisplayName("IT12: Main's +2 boost takes the fan from 3 to 5")
+    void it12_mainFanBoost() {
         HvacSystem hvac = mainHvac();
+        assertEquals(3, hvac.getFanSpeedLevel());
         hvac.adjustFanSpeed(2);
         assertEquals(5, hvac.getFanSpeedLevel());
-        hvac.adjustFanSpeed(1);
-        assertEquals(5, hvac.getFanSpeedLevel());
-        hvac.adjustFanSpeed(-10);
-        assertEquals(1, hvac.getFanSpeedLevel());
+    }
+
+    // ---------- End to end: exact output ----------
+
+    @Test
+    @DisplayName("IT13: main() output matches the expected text exactly (format, blank lines, units)")
+    void it13_outputMatchesExpectedText() {
+        String expected = """
+                === Smart Home & Energy Management System Demo ===
+
+                Device Initialized: DEV-103 in Master Bedroom (Status: ON, SetPoint: 22.5°C, Fan Level: 3)
+                Smart Home Hub active with 2 running devices.
+
+                --- Energy Consumption & Billing ---
+                Monthly Consumption: 350.0 kWh
+                Calculated Utility Bill: $47.50
+
+                --- Device Scheduling ---
+                Checking schedule at hour 23: Is within operating window? true
+                Scheduled Target Temperature: 19°C
+
+                --- Automation & Environmental Sensors ---
+                Sensor Telemetry -> Temp: 32.5°C, Humidity: 85.0%, Power: 3400.0W
+                Emergency Cooling Trigger Activated? true
+
+                --- HVAC Dynamic Controls ---
+                Current Fan Speed: 3
+                Adjusted Fan Speed (Boost +2): 5
+
+                === Smart Home Demo Complete ===
+                """;
+        assertEquals(expected, runMain());
     }
 }
