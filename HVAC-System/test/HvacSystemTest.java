@@ -1,5 +1,6 @@
 package test;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import src.HvacSystem;
 
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HvacSystemTest {
     @Test
+    @DisplayName("TC 1: constructor Branch (condition true), ensuring an exception gets thrown when fanSpeedLevel is below 1.")
     public void constructorBranchTest1() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -18,6 +20,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 2: constructor Branch (condition true), ensuring an exception gets thrown when fanSpeedLevel is above 5.")
     public void constructorBranchTest2() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -29,20 +32,23 @@ class HvacSystemTest {
     }
 
     @Test
-    public void constructorStatementTest3() {
+    @DisplayName("TC 3: constructor Branch (condition false), ensuring the currentSetPoint gets saved correctly on valid input, ensure getCurrentSetPoint returns correct value")
+    public void getCurrentSetPointTest() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         double actualLevel = hvacSystem.getCurrentSetPoint();
         assertEquals(22.0, actualLevel);
     }
 
     @Test
-    public void constructorStatementTest4() {
+    @DisplayName("TC 4: ensuring the fanSpeedLevel gets saved correctly on valid input, ensure getFanSpeedLevel returns correct value")
+    public void getFanSpeedLevelTest() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         int actualLevel = hvacSystem.getFanSpeedLevel();
         assertEquals(3, actualLevel);
     }
 
     @Test
+    @DisplayName("TC 5: adjustFanSpeed Branch test, if condition true")
     public void adjustFanSpeedBranchTest1() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(-5);
@@ -51,6 +57,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 6: adjustFanSpeed Branch test, else if condition true")
     public void adjustFanSpeedBranchTest2() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(5);
@@ -59,6 +66,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 6: adjustFanSpeed Branch test, default case")
     public void adjustFanSpeedBranchTest3() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         int preLevel = hvacSystem.getFanSpeedLevel();
@@ -68,6 +76,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 7: adjustFanSpeed robust worst case, under lower boundary")
     public void robustWorstCaseTest1() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(-3);
@@ -76,6 +85,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 8: adjustFanSpeed robust worst case, lower boundary")
     public void robustWorstCaseTest2() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(-2);
@@ -84,6 +94,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 9: adjustFanSpeed robust worst case, over lower boundary")
     public void robustWorstCaseTest3() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(-1);
@@ -92,6 +103,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 10: adjustFanSpeed robust worst case, between boundaries")
     public void robustWorstCaseTest4() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(0);
@@ -100,6 +112,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 11: adjustFanSpeed robust worst case, under upper boundary")
     public void robustWorstCaseTest5() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(1);
@@ -108,6 +121,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 12: adjustFanSpeed robust worst case, upper boundary")
     public void robustWorstCaseTest6() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(2);
@@ -116,6 +130,7 @@ class HvacSystemTest {
     }
 
     @Test
+    @DisplayName("TC 13: adjustFanSpeed robust worst case, over upper boundary")
     public void robustWorstCaseTest7() {
         HvacSystem hvacSystem = new HvacSystem("123", "bath", false, 22.0, 3);
         hvacSystem.adjustFanSpeed(3);
