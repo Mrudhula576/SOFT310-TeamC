@@ -1,6 +1,6 @@
 # AutomationRule Coverage Results
 
-**Tests:** `../HVAC-System/test/AutomationRuleTest.java`
+**Tests:** `../HVAC-System/test/test/AutomationRuleTest.java`
 **Tools:** JUnit 5.14.0, Mockito 5.20.0, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 21
 
 ## Test Results

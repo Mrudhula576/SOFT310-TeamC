@@ -164,7 +164,7 @@ class SmartHomeHubTest {
     @Test
     @DisplayName("TC16: mocked list with size 51 is rejected")
     void tc16_mockedListOverFifty() {
-        List<SmartDevice> mockedList = Mockito.mock(List.class);
+        List<SmartDevice> mockedList = Mockito.mock();
         Mockito.when(mockedList.size()).thenReturn(51);
 
         assertThrows(IllegalArgumentException.class, () -> new SmartHomeHub(mockedList));
