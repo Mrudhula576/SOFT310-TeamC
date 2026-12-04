@@ -1,7 +1,7 @@
 # SmartDevice Coverage Results
 
-**Tests:** `../HVAC-System/src/SmartDeviceTest.java`
-**Tools:** JUnit 5.11.3, JaCoCo 0.8.14, Java 25
+**Tests:** `../HVAC-System/test/SmartDeviceTest.java`
+**Tools:** JUnit 5.11.3, IntelliJ IDEA 2026.2 "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 25
 
 ## Test Results
 
@@ -11,10 +11,10 @@ All 7 test cases (TC1–TC7) from the analysis doc were implemented, and all 7 p
 
 | Metric | Result |
 |---|---|
-| Lines | 11 / 11 (100%) |
-| Instructions | 31 / 31 (100%) |
-| Methods | 6 / 6 (100%) |
-| Branches | None in the class |
+| Class | 100% |
+| Method | 100% |
+| Line | 100% |
+| Branch | None in the class |
 
 ## Planned vs. Actual
 
@@ -26,7 +26,41 @@ All 7 test cases (TC1–TC7) from the analysis doc were implemented, and all 7 p
 | ECP classes | All | All | Yes |
 | Branch, loop, BVA | Not applicable | Not applicable | Yes |
 
-JaCoCo doesn't measure paths or DU pairs, so I checked those by hand. Each method in `SmartDevice` has only one path, so full line coverage means every path ran. Every DU pair has a test assertion on the getter that reads the value.
+IntelliJ's coverage runner doesn't measure paths or DU pairs, so I checked those by hand. The two tables below list each one from the analysis doc and the test that runs it. Each method in `SmartDevice` has only one path, so full line coverage means every path ran. Every DU pair has a test assertion on the getter that reads the value.
+
+## Path Coverage (checked by hand)
+
+Node numbers follow `SmartDevice Test Analysis.docx`: 1–4 are the constructor's assignments, 5–8 the four getters and 9 `setStatus()`.
+
+| Method | Path | Test | Covered |
+|---|---|---|---|
+| Constructor | 1→2→3→4 | TC1 | Yes |
+| `getDeviceId()` | 5 | TC1 | Yes |
+| `getRoomName()` | 6 | TC1 | Yes |
+| `getType()` | 7 | TC1 | Yes |
+| `isStatus()` | 8 | TC1 | Yes |
+| `setStatus()` | 9 | TC2, TC3 | Yes |
+
+**6 / 6 paths covered (100%).**
+
+## DU-Pair Coverage (checked by hand)
+
+The class has no decisions, so every use is a c-use.
+
+| Variable | DU pair (def, use) | Test | Covered |
+|---|---|---|---|
+| `deviceId` (parameter) | (entry, 1) | TC1 | Yes |
+| `roomName` (parameter) | (entry, 2) | TC1 | Yes |
+| `type` (parameter) | (entry, 3) | TC1 | Yes |
+| `status` (parameter) | (entry, 4) | TC1 | Yes |
+| `status` (`setStatus` parameter) | (entry, 9) | TC2, TC3 | Yes |
+| `deviceId` (field) | (1, 5) | TC1 | Yes |
+| `roomName` (field) | (2, 6) | TC1 | Yes |
+| `type` (field) | (3, 7) | TC1 | Yes |
+| `status` (field) | (4, 8) | TC1 | Yes |
+| `status` (field) | (9, 8) | TC2, TC3 | Yes |
+
+**10 / 10 DU pairs covered (100% all-uses).**
 
 ## Summary
 
