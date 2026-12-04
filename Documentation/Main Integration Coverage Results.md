@@ -1,7 +1,7 @@
 # Main Integration Test Coverage Results
 
 **Tests:** `../HVAC-System/test/MainIntegrationTest.java`
-**Tools:** JUnit 5 (Platform 1.11.3), JaCoCo 0.8.14, Java 20
+**Tools:** JUnit 5 (Platform 1.11.3), IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 20
 
 ## Approach
 
@@ -26,12 +26,14 @@ All 13 integration tests (IT1–IT13) passed.
 
 ## Measured Coverage of `Main`
 
+> **To update:** the numbers in this file come from an earlier JaCoCo run. Re-run `MainIntegrationTest` with IntelliJ's "Run with Coverage" and replace them with what IntelliJ shows, including the table of other classes and the two coverage rows in Planned vs. Actual.
+
 | Metric | Result |
 |---|---|
-| Lines | 41 / 42 (98%) |
-| Branches | 1 / 2 (50%) |
-| Instructions | 193 / 197 (98%) |
-| Methods | 1 / 2 (`main` covered; the default constructor is not) |
+| Class | 100% |
+| Method | 1 / 2 (`main` covered; the default constructor is not) |
+| Line | 41 / 42 (98%) |
+| Branch | 1 / 2 (50%) |
 
 The two gaps can't be reached by running `main()`:
 
