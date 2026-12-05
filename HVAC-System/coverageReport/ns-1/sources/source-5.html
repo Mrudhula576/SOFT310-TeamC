@@ -1,0 +1,185 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Main</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">src</a>
+</div>
+
+<h1>Coverage Summary for Class: Main (src)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Main</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    97.6%
+  </span>
+  <span class="absValue">
+    (40/41)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package src;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+<b class="nc">&nbsp;public class Main {</b>
+&nbsp;    public static void main(String[] args) {
+<b class="fc">&nbsp;        System.out.println(&quot;=== Smart Home &amp; Energy Management System Demo ===\n&quot;);</b>
+&nbsp;
+&nbsp;        // 1. Create Smart Devices
+<b class="fc">&nbsp;        SmartDevice livingRoomLight = new SmartDevice(&quot;DEV-101&quot;, &quot;Living Room&quot;, SmartDevice.DeviceType.LIGHTING, true);</b>
+<b class="fc">&nbsp;        SmartDevice kitchenAppliance = new SmartDevice(&quot;DEV-102&quot;, &quot;Kitchen&quot;, SmartDevice.DeviceType.APPLIANCE, false);</b>
+&nbsp;
+&nbsp;        // Specialized HVAC Device (inherits from src.SmartDevice)
+<b class="fc">&nbsp;        HvacSystem masterBedroomHvac = new HvacSystem(&quot;DEV-103&quot;, &quot;Master Bedroom&quot;, true, 22.5, 3);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Device Initialized: &quot; + masterBedroomHvac.getDeviceId() +</b>
+<b class="fc">&nbsp;                &quot; in &quot; + masterBedroomHvac.getRoomName() +</b>
+<b class="pc">&nbsp;                &quot; (Status: &quot; + (masterBedroomHvac.isStatus() ? &quot;ON&quot; : &quot;OFF&quot;) +</b>
+<b class="fc">&nbsp;                &quot;, SetPoint: &quot; + masterBedroomHvac.getCurrentSetPoint() + &quot;°C&quot; +</b>
+<b class="fc">&nbsp;                &quot;, Fan Level: &quot; + masterBedroomHvac.getFanSpeedLevel() + &quot;)&quot;);</b>
+&nbsp;
+&nbsp;        // 2. Setup the Smart Home Hub with a collection of devices
+<b class="fc">&nbsp;        List&lt;SmartDevice&gt; devices = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        devices.add(livingRoomLight);</b>
+<b class="fc">&nbsp;        devices.add(kitchenAppliance);</b>
+<b class="fc">&nbsp;        devices.add(masterBedroomHvac);</b>
+&nbsp;
+<b class="fc">&nbsp;        SmartHomeHub homeHub = new SmartHomeHub(devices);</b>
+<b class="fc">&nbsp;        System.out.println(&quot;Smart Home Hub active with &quot; + homeHub.getActiveDeviceCount() + &quot; running devices.\n&quot;);</b>
+&nbsp;
+&nbsp;        // 3. Test Energy Tariff / Bill Calculations (Tiered pricing)
+<b class="fc">&nbsp;        EnergyTariff tariff = new EnergyTariff();</b>
+<b class="fc">&nbsp;        double sampleMonthlyKWh = 350.0; // Falls into Tier 2</b>
+<b class="fc">&nbsp;        double calculatedBill = homeHub.computeTotalSystemBill(sampleMonthlyKWh);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;--- Energy Consumption &amp; Billing ---&quot;);</b>
+<b class="fc">&nbsp;        System.out.printf(&quot;Monthly Consumption: %.1f kWh\n&quot;, sampleMonthlyKWh);</b>
+<b class="fc">&nbsp;        System.out.printf(&quot;Calculated Utility Bill: $%.2f\n\n&quot;, calculatedBill);</b>
+&nbsp;
+&nbsp;        // 4. Test Device Scheduling Boundaries &amp; Time Checks
+<b class="fc">&nbsp;        System.out.println(&quot;--- Device Scheduling ---&quot;);</b>
+<b class="fc">&nbsp;        DeviceSchedule nightSchedule = new DeviceSchedule(22, 6, 19); // 10 PM to 6 AM overnight span</b>
+<b class="fc">&nbsp;        int testHour = 23; // 11 PM</b>
+<b class="fc">&nbsp;        boolean withinSchedule = nightSchedule.isWithinSchedule(testHour);</b>
+<b class="fc">&nbsp;        System.out.println(&quot;Checking schedule at hour &quot; + testHour + &quot;: Is within operating window? &quot; + withinSchedule);</b>
+<b class="fc">&nbsp;        System.out.println(&quot;Scheduled Target Temperature: &quot; + nightSchedule.getTargetTemperature() + &quot;°C\n&quot;);</b>
+&nbsp;
+&nbsp;        // 5. Test Sensor Telemetry and Automated Emergency Trigger Rules
+<b class="fc">&nbsp;        System.out.println(&quot;--- Automation &amp; Environmental Sensors ---&quot;);</b>
+&nbsp;        // Extreme condition: High temp and high humidity triggering emergency cooling
+<b class="fc">&nbsp;        SensorReading criticalReading = new SensorReading(32.5, 85.0, 3400.0);</b>
+<b class="fc">&nbsp;        boolean emergencyTriggered = homeHub.checkSystemEmergencyStatus(criticalReading);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.printf(&quot;Sensor Telemetry -&gt; Temp: %.1f°C, Humidity: %.1f%%, Power: %.1fW\n&quot;,</b>
+<b class="fc">&nbsp;                criticalReading.getTemperatureCelsius(),</b>
+<b class="fc">&nbsp;                criticalReading.getHumidityPercentage(),</b>
+<b class="fc">&nbsp;                criticalReading.getPowerConsumptionWatts());</b>
+<b class="fc">&nbsp;        System.out.println(&quot;Emergency Cooling Trigger Activated? &quot; + emergencyTriggered);</b>
+&nbsp;
+&nbsp;        // 6. Test HVAC State Modification
+<b class="fc">&nbsp;        System.out.println(&quot;\n--- HVAC Dynamic Controls ---&quot;);</b>
+<b class="fc">&nbsp;        System.out.println(&quot;Current Fan Speed: &quot; + masterBedroomHvac.getFanSpeedLevel());</b>
+<b class="fc">&nbsp;        masterBedroomHvac.adjustFanSpeed(2); // Boost fan speed by 2 levels</b>
+<b class="fc">&nbsp;        System.out.println(&quot;Adjusted Fan Speed (Boost +2): &quot; + masterBedroomHvac.getFanSpeedLevel());</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;\n=== Smart Home Demo Complete ===&quot;);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-04 18:56</div>
+</div>
+</body>
+</html>
