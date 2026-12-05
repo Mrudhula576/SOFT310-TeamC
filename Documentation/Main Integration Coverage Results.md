@@ -1,6 +1,6 @@
 # Main Integration Test Coverage Results
 
-**Tests:** `../HVAC-System/test/MainIntegrationTest.java`
+**Tests:** `../HVAC-System/test/test/MainIntegrationTest.java`
 **Tools:** JUnit 5 (Platform 1.11.3), IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 20
 
 ## Approach
