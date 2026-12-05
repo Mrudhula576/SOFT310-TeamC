@@ -1,5 +1,14 @@
-# Ignore intelliJ configuration
-./.idea
-./SOFT310-TeaamC.iml
-# Ignore VSCode configuration
-./.vscode
+# IntelliJ configuration
+.idea/
+*.iml
+out/
+
+# VSCode configuration
+.vscode/
+
+# Gradle build output
+.gradle/
+build/
+
+# macOS
+.DS_Store
