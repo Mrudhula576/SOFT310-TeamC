@@ -1,7 +1,7 @@
 # Main Integration Test Coverage Results
 
 **Tests:** `../HVAC-System/test/test/MainIntegrationTest.java`
-**Tools:** JUnit 5 (Platform 1.11.3), IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 20
+**Tools:** JUnit 5.8.1, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner) on the whole suite; the report is in `../HVAC-System/coverageReport/index.html`. Only `MainIntegrationTest` runs `Main`, so its numbers are the integration tests' alone.
 
 ## Approach
 
@@ -26,13 +26,11 @@ All 13 integration tests (IT1–IT13) passed.
 
 ## Measured Coverage of `Main`
 
-> **To update:** the numbers in this file come from an earlier JaCoCo run. Re-run `MainIntegrationTest` with IntelliJ's "Run with Coverage" and replace them with what IntelliJ shows, including the table of other classes and the two coverage rows in Planned vs. Actual.
-
 | Metric | Result |
 |---|---|
 | Class | 100% |
 | Method | 1 / 2 (`main` covered; the default constructor is not) |
-| Line | 41 / 42 (98%) |
+| Line | 40 / 41 (97.6%) |
 | Branch | 1 / 2 (50%) |
 
 The two gaps can't be reached by running `main()`:
@@ -41,6 +39,8 @@ The two gaps can't be reached by running `main()`:
 2. **The default constructor on line 6.** Java adds it automatically and `Main` never creates an instance of itself. Calling `new Main()` in a test would raise the number but test nothing.
 
 ## Coverage of the Other Classes from the Integration Tests Alone
+
+IntelliJ's report runs the whole suite, so it can't show this. These numbers come from JaCoCo 0.8.13, running `MainIntegrationTest` on its own through Gradle.
 
 | Class | Lines | Branches |
 |---|---|---|
@@ -63,7 +63,7 @@ Full branch coverage of these classes isn't a goal of the integration tests: the
 | Exact output | The printed text matches exactly, including format and blank lines | Yes (IT13) | Yes |
 | Interfaces | Each of the 5 connections Main uses | All 5 tested (IT4–IT12) | Yes |
 | Error passing | Errors from `EnergyTariff` and `AutomationRule` reach the caller through the hub | Yes (IT7, IT10) | Yes |
-| Statement coverage of `Main` | 100% of reachable lines | 41 / 41 reachable (98% overall) | Yes |
+| Statement coverage of `Main` | 100% of reachable lines | 40 / 40 reachable (97.6% overall) | Yes |
 | Branch coverage of `Main` | 100% of reachable branches | 1 / 1 reachable (50% overall) | Yes |
 
 ## Summary
