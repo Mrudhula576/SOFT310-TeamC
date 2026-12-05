@@ -38,22 +38,6 @@ The two gaps can't be reached by running `main()`:
 1. **The `"OFF"` branch on line 19** (`isStatus() ? "ON" : "OFF"`). `Main` always creates the bedroom HVAC as ON, so only the `"ON"` branch can run. Covering `"OFF"` would mean changing `Main`.
 2. **The default constructor on line 6.** Java adds it automatically and `Main` never creates an instance of itself. Calling `new Main()` in a test would raise the number but test nothing.
 
-## Coverage of the Other Classes from the Integration Tests Alone
-
-IntelliJ's report runs the whole suite, so it can't show this. These numbers come from JaCoCo 0.8.13, running `MainIntegrationTest` on its own through Gradle.
-
-| Class | Lines | Branches |
-|---|---|---|
-| `EnergyTariff` | 8 / 8 | 8 / 8 |
-| `SmartDevice` | 11 / 11 | no branches |
-| `SensorReading` | 8 / 8 | no branches |
-| `AutomationRule` | 10 / 10 | 12 / 14 |
-| `SmartHomeHub` | 14 / 15 | 7 / 10 |
-| `HvacSystem` | 12 / 13 | 4 / 8 |
-| `DeviceSchedule` | 11 / 15 | 10 / 26 |
-
-Full branch coverage of these classes isn't a goal of the integration tests: their own unit tests cover that. The gaps that remain are input checks that `Main`'s values never reach, such as invalid hours in `DeviceSchedule` or an empty device list in `SmartHomeHub`.
-
 ## Planned vs. Actual
 
 | Criterion | Planned | Actual | Met |
