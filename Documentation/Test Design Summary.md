@@ -49,7 +49,7 @@ Many tests serve two techniques at once, but this table counts each test only on
 
 Every class went through the same six steps:
 
-1. **Draw the CFG.** Number every statement and condition. The CFGs are the `*_CFG.pdf`, `* CFD.pdf` and `*.drawio.pdf` files in this folder.
+1. **Draw the CFG.** Number every statement and condition. All eight CFGs are in the [CFGs](CFGs/) folder.
 2. **Design the test cases.** List the paths and DU pairs (white-box), then the equivalence classes and boundaries (black-box).
 3. **Write the analysis.** Give each case an ID, its inputs, the expected output and the path it follows.
 4. **Implement in JUnit 5.** Put the case ID in `@DisplayName` or in the method name, so each case can be traced to its test.
@@ -169,7 +169,7 @@ Every combination gives WC-01 to WC-49. **But those values sit at the range limi
 
 | What | Where |
 |---|---|
-| CFGs | `*_CFG.pdf`, `* CFD.pdf`, `*.drawio.pdf` in this folder |
+| CFGs | [CFGs](CFGs/) folder, one file per class |
 | Full analysis per class (paths, DU pairs, EP, BVA, every test case) | `* Test Analysis.docx`, `* Testing Plan.docx`, `*-testingAnalysis.pdf` in this folder |
 | Coverage results per class | `* Coverage Results.md`, `*-Results.md` in this folder |
 | JUnit tests | [`HVAC-System/test/test/`](../HVAC-System/test/test/) |
