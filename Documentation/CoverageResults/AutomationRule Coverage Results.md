@@ -1,6 +1,6 @@
 # AutomationRule Coverage Results
 
-**Tests:** `../HVAC-System/test/test/AutomationRuleTest.java`
+**Tests:** `../../HVAC-System/test/test/AutomationRuleTest.java`
 **Tools:** JUnit 5.14.0, Mockito 5.20.0, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 21
 
 ## Test Results
@@ -45,7 +45,7 @@ IntelliJ's coverage runner doesn't measure paths, DU pairs or MC/DC, so those we
 
 ## Path Coverage (checked by hand)
 
-Node numbers follow `AutomationRule Test Analysis.docx`: 1–2 are the temperature range checks and 3 their `throw`, 4–5 the humidity range checks and 6 their `throw`, 7–8 the `temp` and `humidity` assignments, 9 `temp > 35`, 10 `return true`, 11 `temp >= 30`, 12 `humidity >= 80`, 13 return `true` and 14 return `false`. The method has no loops, so its 8 paths are also its basis paths (cyclomatic complexity 8).
+Node numbers follow `../TestAnalysis/AutomationRule Test Analysis.docx`: 1–2 are the temperature range checks and 3 their `throw`, 4–5 the humidity range checks and 6 their `throw`, 7–8 the `temp` and `humidity` assignments, 9 `temp > 35`, 10 `return true`, 11 `temp >= 30`, 12 `humidity >= 80`, 13 return `true` and 14 return `false`. The method has no loops, so its 8 paths are also its basis paths (cyclomatic complexity 8).
 
 | Path | Test | Covered |
 |---|---|---|

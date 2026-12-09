@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * JUnit 5 tests for AutomationRule.evaluateEmergencyCoolingTrigger.
- * Test cases follow Documentation/AutomationRule Test Analysis.docx.
+ * Test cases follow Documentation/TestAnalysis/AutomationRule Test Analysis.docx.
  * Spec: valid T in [-40, 60], H in [0, 100]; trigger if T > 35 OR (T >= 30 AND H >= 80).
  *
  * Equivalence classes:

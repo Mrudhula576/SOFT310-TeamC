@@ -1,6 +1,6 @@
 # Test Design Summary
 
-A short guide to how each class was tested: **path analysis**, **boundary value analysis (BVA)**, **equivalence partitioning (EP)** and **test case design**. Every case listed here is a JUnit test in `HVAC-System/test/test`, so you can click through from a technique to the test that runs it. The full tables are in each class's analysis document in this folder.
+A short guide to how each class was tested: **path analysis**, **boundary value analysis (BVA)**, **equivalence partitioning (EP)** and **test case design**. Every case listed here is a JUnit test in `HVAC-System/test/test`, so you can click through from a technique to the test that runs it. The full tables are in each class's analysis document in the [TestAnalysis](TestAnalysis/) folder.
 
 **243 tests, all passing.** Coverage (IntelliJ, whole suite): 99.1% of lines, 98.5% of branches. The only gaps are in Main and can't be reached without changing the program.
 
@@ -170,7 +170,7 @@ Every combination gives WC-01 to WC-49. **But those values sit at the range limi
 | What | Where |
 |---|---|
 | CFGs | [CFGs](CFGs/) folder, one file per class |
-| Full analysis per class (paths, DU pairs, EP, BVA, every test case) | `* Test Analysis.docx`, `* Testing Plan.docx`, `*-testingAnalysis.pdf` in this folder |
-| Coverage results per class | `* Coverage Results.md`, `*-Results.md` in this folder |
+| Full analysis per class (paths, DU pairs, EP, BVA, every test case) | [TestAnalysis](TestAnalysis/) folder |
+| Coverage results per class | [CoverageResults](CoverageResults/) folder |
 | JUnit tests | [`HVAC-System/test/test/`](../HVAC-System/test/test/) |
 | IntelliJ coverage report | `HVAC-System/coverageReport/index.html` |

@@ -1,6 +1,6 @@
 # SmartDevice Coverage Results
 
-**Tests:** `../HVAC-System/test/test/SmartDeviceTest.java`
+**Tests:** `../../HVAC-System/test/test/SmartDeviceTest.java`
 **Tools:** JUnit 5.11.3, IntelliJ IDEA 2026.2 "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 25
 
 ## Test Results
@@ -30,7 +30,7 @@ IntelliJ's coverage runner doesn't measure paths or DU pairs, so I checked those
 
 ## Path Coverage (checked by hand)
 
-Node numbers follow `SmartDevice Test Analysis.docx`: 1–4 are the constructor's assignments, 5–8 the four getters and 9 `setStatus()`.
+Node numbers follow `../TestAnalysis/SmartDevice Test Analysis.docx`: 1–4 are the constructor's assignments, 5–8 the four getters and 9 `setStatus()`.
 
 | Method | Path | Test | Covered |
 |---|---|---|---|

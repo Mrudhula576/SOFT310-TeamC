@@ -1,7 +1,7 @@
 # DeviceSchedule Coverage Results
 
-**Tests:** `../HVAC-System/test/test/TestDeviceSchedule.java`
-**Tools:** JUnit 5.8.1, Mockito 5.24.0, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner) on the whole suite; the report is in `../HVAC-System/coverageReport/index.html`
+**Tests:** `../../HVAC-System/test/test/TestDeviceSchedule.java`
+**Tools:** JUnit 5.8.1, Mockito 5.24.0, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner) on the whole suite; the report is in `../../HVAC-System/coverageReport/index.html`
 
 ## Test Results
 
@@ -25,7 +25,7 @@ All 59 tests in `TestDeviceSchedule.java` passed, including one partial-mocking 
 | Path | 7 feasible paths (cases C1–C3, S1–S7, G1) | 7 / 7 | Yes |
 | DU pairs (all-uses) | 16 pairs (cases D1–D6) | 16 / 16 | Yes |
 
-IntelliJ's coverage runner doesn't measure paths or DU pairs, so those were checked against the test cases by hand, in the two tables below. Node numbers follow `DeviceSchedule Testing Plan.docx` and `CFGs/DeviceSchedule CFD.pdf`, numbered per method:
+IntelliJ's coverage runner doesn't measure paths or DU pairs, so those were checked against the test cases by hand, in the two tables below. Node numbers follow `../TestAnalysis/DeviceSchedule Testing Plan.docx` and `../CFGs/DeviceSchedule CFD.pdf`, numbered per method:
 
 - **Constructor:** 1 the hour check, 2 its `throw`, 3 the temperature check, 4 its `throw`, 5–7 the three assignments.
 - **`isWithinSchedule()`:** 1 the `currentHour` check, 2 its `throw`, 3 `startHour <= endHour`, 4 the same-day return, 5 the overnight return.

@@ -11,7 +11,7 @@ import src.SmartDevice;
 
 /**
  * JUnit 5 tests for src.SmartDevice.
- * Test cases TC1–TC7 follow Documentation/src.SmartDevice Test Analysis.docx.
+ * Test cases TC1–TC7 follow Documentation/TestAnalysis/SmartDevice Test Analysis.docx.
  */
 class SmartDeviceTest {
 

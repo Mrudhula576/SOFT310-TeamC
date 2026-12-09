@@ -1,7 +1,7 @@
 # Main Integration Test Coverage Results
 
-**Tests:** `../HVAC-System/test/test/MainIntegrationTest.java`
-**Tools:** JUnit 5.8.1, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner) on the whole suite; the report is in `../HVAC-System/coverageReport/index.html`. Only `MainIntegrationTest` runs `Main`, so its numbers are the integration tests' alone.
+**Tests:** `../../HVAC-System/test/test/MainIntegrationTest.java`
+**Tools:** JUnit 5.8.1, IntelliJ IDEA "Run with Coverage" (IntelliJ IDEA coverage runner) on the whole suite; the report is in `../../HVAC-System/coverageReport/index.html`. Only `MainIntegrationTest` runs `Main`, so its numbers are the integration tests' alone.
 
 ## Approach
 

@@ -1,6 +1,6 @@
 # SmartHomeHub Coverage Results
 
-**Tests:** `../HVAC-System/test/test/SmartHomeHubTest.java`
+**Tests:** `../../HVAC-System/test/test/SmartHomeHubTest.java`
 **Tools:** JUnit 5.11.3, Mockito 5, IntelliJ IDEA 2026.2 "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 25
 
 ## Test Results
@@ -32,7 +32,7 @@ IntelliJ's coverage runner doesn't measure paths or DU pairs, so those were chec
 
 ## Path Coverage (checked by hand)
 
-Node numbers follow `SmartHomeHub Test Analysis.docx`: 1–3 are the three checks in the constructor's `if`, 4 the `throw`, 5–7 the assignments, 8 `computeTotalSystemBill()`, 9 `checkSystemEmergencyStatus()`, and 10–14 `getActiveDeviceCount()` (10 `count = 0`, 11 the loop, 12 `isStatus()`, 13 `count++`, 14 `return`).
+Node numbers follow `../TestAnalysis/SmartHomeHub Test Analysis.docx`: 1–3 are the three checks in the constructor's `if`, 4 the `throw`, 5–7 the assignments, 8 `computeTotalSystemBill()`, 9 `checkSystemEmergencyStatus()`, and 10–14 `getActiveDeviceCount()` (10 `count = 0`, 11 the loop, 12 `isStatus()`, 13 `count++`, 14 `return`).
 
 | Method | Path | Test | Covered |
 |---|---|---|---|

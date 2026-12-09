@@ -18,7 +18,7 @@ import src.SmartHomeHub;
 
 /**
  * JUnit 5 tests for src.SmartHomeHub.
- * Test cases TC1–TC12 follow Documentation/src.SmartHomeHub Test Analysis.docx.
+ * Test cases TC1–TC12 follow Documentation/TestAnalysis/SmartHomeHub Test Analysis.docx.
  * TC13–TC18 use Mockito mocks for SmartDevice, List and SensorReading.
  */
 class SmartHomeHubTest {
