@@ -25,7 +25,7 @@ All 16 tests in `TestEnergyTariff.java` passed: 15 input tests and one partial-m
 | Path | 4 feasible paths (cases P01–P05) | 4 / 4 | Yes |
 | DU pairs (all-uses) | 6 pairs (cases D1–D5) | 6 / 6 | Yes |
 
-IntelliJ's coverage runner doesn't measure paths or DU pairs, so those were checked against the test cases by hand, in the two tables below. Each test method's Javadoc comment names the plan's case IDs it covers (for example `P01` or `D3`), and those are the IDs used below. Node numbers follow `EnergyTariff Testing Plan.docx` and `EnergyTariff CFD.pdf`: 1 the range check, 2 its `throw`, 3 `totalKWh <= 100`, 4 the tier 1 return, 5 `totalKWh <= 500`, 6 the tier 2 return and 7 the tier 3 return.
+IntelliJ's coverage runner doesn't measure paths or DU pairs, so those were checked against the test cases by hand, in the two tables below. Each test method's Javadoc comment names the plan's case IDs it covers (for example `P01` or `D3`), and those are the IDs used below. Node numbers follow `EnergyTariff Testing Plan.docx` and `CFGs/EnergyTariff CFD.pdf`: 1 the range check, 2 its `throw`, 3 `totalKWh <= 100`, 4 the tier 1 return, 5 `totalKWh <= 500`, 6 the tier 2 return and 7 the tier 3 return.
 
 ## Path Coverage (checked by hand)
 
