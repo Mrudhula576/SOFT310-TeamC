@@ -13,6 +13,6 @@ One control flow graph (CFG) file for each of the eight classes. The node number
 | SmartHomeHub | Mrudhula | [SmartHomeHub_CFGs.drawio.pdf](SmartHomeHub_CFGs.drawio.pdf) | Constructor, the two delegating methods, `getActiveDeviceCount()` loop |
 | Main | Parth | [Main_CFG.pdf](Main_CFG.pdf) | `main()` (36 nodes, 1 feasible path) |
 
-The HvacSystem and SensorReading graphs are the first page of `HVAC-testingAnalysis.pdf` and `SensorReading-testingAnalysis.pdf` in the folder above, which also contain the rest of their analysis.
+The HvacSystem and SensorReading graphs are the first page of [HVAC-testingAnalysis.pdf](../TestAnalysis/HVAC-testingAnalysis.pdf) and [SensorReading-testingAnalysis.pdf](../TestAnalysis/SensorReading-testingAnalysis.pdf) in the TestAnalysis folder, which also contain the rest of their analysis.
 
 How the graphs were used for path and DU-pair analysis is explained in [Test Design Summary](<../Test Design Summary.md>).

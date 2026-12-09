@@ -24,20 +24,22 @@ Jenkins runs the same build from the `Jenkinsfile` at the repository root, in fo
 | `HVAC-System/coverageReport` | IntelliJ coverage report for all 243 tests |
 | `HVAC-System/build.gradle` | Gradle build: JUnit 5, Mockito |
 | `Jenkinsfile` | Jenkins pipeline |
-| `Documentation` | Test plans and analyses, and coverage results for each class |
+| `Documentation/TestAnalysis` | Test plan and analysis for each class |
+| `Documentation/CoverageResults` | Coverage results for each class |
 | `Documentation/CFGs` | Control flow graphs for all eight classes |
+| `Documentation/Test Design Summary.md` | Summary of path analysis, EP, BVA and test case design, with tests per file |
 
 ## Classes, tests and documents
 
 | Class | Owner | Test file | Tests | Analysis and CFG | Coverage results |
 |---|---|---|---|---|---|
-| `AutomationRule` | Parth | `AutomationRuleTest.java` | 110 | `AutomationRule Test Analysis.docx`, `CFGs/AutomationRule_CFG.pdf` | `AutomationRule Coverage Results.md` |
-| `DeviceSchedule` | Michael | `TestDeviceSchedule.java` | 59 | `DeviceSchedule Testing Plan.docx`, `CFGs/DeviceSchedule CFD.pdf` | `DeviceSchedule Coverage Results.md` |
-| `SmartHomeHub` | Mrudhula | `SmartHomeHubTest.java` | 18 | `SmartHomeHub Test Analysis.docx`, `CFGs/SmartHomeHub_CFGs.drawio.pdf` | `SmartHomeHub Coverage Results.md` |
-| `HvacSystem` | Marcus | `HvacSystemTest.java` | 17 | `HVAC-testingAnalysis.pdf`, `CFGs/HvacSystem_CFG.pdf` | `HVAC-Results.md` |
-| `EnergyTariff` | Michael | `TestEnergyTariff.java` | 16 | `EnergyTariff Testing Plan.docx`, `CFGs/EnergyTariff CFD.pdf` | `EnergyTariff Coverage Results.md` |
-| `Main` (integration) | Usha (tests), Parth (CFG and analysis) | `MainIntegrationTest.java` | 13 | `Main Test Analysis.docx`, `CFGs/Main_CFG.pdf` | `Main Integration Coverage Results.md` |
-| `SmartDevice` | Mrudhula | `SmartDeviceTest.java` | 7 | `SmartDevice Test Analysis.docx`, `CFGs/SmartDevice_CFGs-SmartDevice CFGs.drawio.pdf` | `SmartDevice Coverage Results.md` |
-| `SensorReading` | Marcus | `SensorReadingTest.java` | 3 | `SensorReading-testingAnalysis.pdf`, `CFGs/SensorReading_CFG.pdf` | `SensorReading-Results.md` |
+| `AutomationRule` | Parth | `AutomationRuleTest.java` | 110 | `TestAnalysis/AutomationRule Test Analysis.docx`, `CFGs/AutomationRule_CFG.pdf` | `CoverageResults/AutomationRule Coverage Results.md` |
+| `DeviceSchedule` | Michael | `TestDeviceSchedule.java` | 59 | `TestAnalysis/DeviceSchedule Testing Plan.docx`, `CFGs/DeviceSchedule CFD.pdf` | `CoverageResults/DeviceSchedule Coverage Results.md` |
+| `SmartHomeHub` | Mrudhula | `SmartHomeHubTest.java` | 18 | `TestAnalysis/SmartHomeHub Test Analysis.docx`, `CFGs/SmartHomeHub_CFGs.drawio.pdf` | `CoverageResults/SmartHomeHub Coverage Results.md` |
+| `HvacSystem` | Marcus | `HvacSystemTest.java` | 17 | `TestAnalysis/HVAC-testingAnalysis.pdf`, `CFGs/HvacSystem_CFG.pdf` | `CoverageResults/HVAC-Results.md` |
+| `EnergyTariff` | Michael | `TestEnergyTariff.java` | 16 | `TestAnalysis/EnergyTariff Testing Plan.docx`, `CFGs/EnergyTariff CFD.pdf` | `CoverageResults/EnergyTariff Coverage Results.md` |
+| `Main` (integration) | Usha (tests), Parth (CFG and analysis) | `MainIntegrationTest.java` | 13 | `TestAnalysis/Main Test Analysis.docx`, `CFGs/Main_CFG.pdf` | `CoverageResults/Main Integration Coverage Results.md` |
+| `SmartDevice` | Mrudhula | `SmartDeviceTest.java` | 7 | `TestAnalysis/SmartDevice Test Analysis.docx`, `CFGs/SmartDevice_CFGs-SmartDevice CFGs.drawio.pdf` | `CoverageResults/SmartDevice Coverage Results.md` |
+| `SensorReading` | Marcus | `SensorReadingTest.java` | 3 | `TestAnalysis/SensorReading-testingAnalysis.pdf`, `CFGs/SensorReading_CFG.pdf` | `CoverageResults/SensorReading-Results.md` |
 
 Every class except `Main` reaches 100% line and branch coverage, and all planned paths and DU pairs are covered. `Main` reaches every reachable line and branch; its one unreachable branch and the default constructor are explained in its coverage results.

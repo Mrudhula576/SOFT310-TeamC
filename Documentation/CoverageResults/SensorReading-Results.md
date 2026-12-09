@@ -1,6 +1,6 @@
 # SensorReading Coverage Results
 
-**Tests:** `../HVAC-System/test/test/SensorReadingTest.java`  
+**Tests:** `../../HVAC-System/test/test/SensorReadingTest.java`  
 **Tools:** JUnit 5.11.3, IntelliJ IDEA 2026.2 "Run with Coverage" (IntelliJ IDEA coverage runner, branch coverage on), Java 25
 
 ## Test Results
