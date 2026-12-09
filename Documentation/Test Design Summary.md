@@ -4,6 +4,33 @@ A short guide to how each class was tested: **path analysis**, **boundary value 
 
 **243 tests, all passing.** Coverage (IntelliJ, whole suite): 99.1% of lines, 98.5% of branches. The only gaps are in Main and can't be reached without changing the program.
 
+## Tests per file
+
+Each test is counted once, under its main purpose, so every row adds up to the file's total.
+
+| Test file | Owner | Path | MC/DC | EP | BVA | Worst-case BVA | DU pairs | Mockito | Integration | Other | **Total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [AutomationRuleTest](../HVAC-System/test/test/AutomationRuleTest.java) | Parth | 8 | 3 | 20 | 23 | 49 | — | 5 | — | 2 ¹ | **110** |
+| [TestDeviceSchedule](../HVAC-System/test/test/TestDeviceSchedule.java) | Michael | — ² | — | 15 | 42 | — | — | 1 | — | 1 ³ | **59** |
+| [TestEnergyTariff](../HVAC-System/test/test/TestEnergyTariff.java) | Michael | 5 ⁴ | — | — ⁴ | 10 | — | — | 1 | — | — | **16** |
+| [HvacSystemTest](../HVAC-System/test/test/HvacSystemTest.java) | Marcus | 7 | — | — | — | 7 | 3 | — | — | — | **17** |
+| [SmartHomeHubTest](../HVAC-System/test/test/SmartHomeHubTest.java) | Mrudhula | 3 | — | — | 6 ⁵ | — | — | 6 | — | 3 ⁶ | **18** |
+| [SmartDeviceTest](../HVAC-System/test/test/SmartDeviceTest.java) | Mrudhula | 3 | — | 4 | — | — | — | — | — | — | **7** |
+| [SensorReadingTest](../HVAC-System/test/test/SensorReadingTest.java) | Marcus | 3 | — | — | — | — | — | — | — | — | **3** |
+| [MainIntegrationTest](../HVAC-System/test/test/MainIntegrationTest.java) | Usha (IT13: Parth) | — | — | — | — | — | — | — | 13 | — | **13** |
+| **Total** | | **29** | **3** | **39** | **81** | **56** | **3** | **13** | **13** | **6** | **243** |
+
+1. Special values: infinity and a null reading (TC12–TC13).
+2. DeviceSchedule's 11 path cases are covered by its BVA and EP tests, so it has no path-only tests.
+3. One branch test (22–6 at hour 3).
+4. The 5 path tests are also the 5 EP classes (below 0, tier 1, tier 2, tier 3, above 10,000).
+5. List sizes 1, 2, 25, 49 and 50, plus the loop-runs-0-times test (TC4–TC9). The other BVA sizes, 0 and 51, are counted under Path as TC2–TC3.
+6. Delegation to EnergyTariff and AutomationRule (TC10–TC12).
+
+Many tests serve two techniques at once, but this table counts each test only once. Counting every technique a test serves gives **141 BVA cases** and **49 EP cases** in total.
+
+## Techniques per class
+
 | Class | Owner | Paths | DU pairs | EP | BVA | Tests |
 |---|---|---|---|---|---|---|
 | AutomationRule | Parth | 8 / 8 | 16 / 16 | Strong robust, 20 cases | Robust worst-case (49) + robust (23) | 110 |
@@ -102,7 +129,7 @@ Every temperature class combined with every humidity class gives EC-01 to EC-20.
 
 | Class | Variant | Classes |
 |---|---|---|
-| DeviceSchedule | Weak robust | 9 for the constructor (valid, below and above for each of the 3 inputs) and 10 for `isWithinSchedule()` (before, inside and after a daytime window; late, early and outside an overnight window; equal-hour match and non-match), 20 cases in all |
+| DeviceSchedule | Weak robust | 9 for the constructor (valid, below and above for each of the 3 inputs), 10 for `isWithinSchedule()` (before, inside and after a daytime window; late, early and outside an overnight window; equal-hour match and non-match) and 1 for the getter, 20 cases in all |
 | EnergyTariff | Weak robust | Below 0, tier 1, tier 2, tier 3, above 10,000 |
 | HvacSystem | Weak robust | `boost` has one valid class (any integer), and the result falls into one of 5 fan levels; the same 7 boost values used for BVA cover these |
 | SmartHomeHub | Weak robust | Device list: null, empty, 1–50, over 50. Statuses: all ON, all OFF, mixed |
